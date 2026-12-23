@@ -49,3 +49,97 @@ struct EnumWithValuesStructure
 {
     EnumWithValues var_enumwithvalues;
 };
+
+@bit_bound(8)
+enum BoundedEnum8
+{
+    @value(-128)
+    BOUNDED_ENUM8_VALUE1,
+    BOUNDED_ENUM8_VALUE2,
+    @value(127)
+    BOUNDED_ENUM8_VALUE3
+};
+
+@bit_bound(16)
+enum BoundedEnum16
+{
+    @value(-32768)
+    BOUNDED_ENUM16_VALUE1,
+    @value(0)
+    BOUNDED_ENUM16_VALUE2,
+    @value(32767)
+    BOUNDED_ENUM16_VALUE3
+};
+
+@bit_bound(5)
+enum BoundedEnum5
+{
+    @value(-16)
+    BOUNDED_ENUM5_VALUE1,
+    BOUNDED_ENUM5_VALUE2,
+    @value(15)
+    BOUNDED_ENUM5_VALUE3
+};
+
+@bit_bound(20)
+enum BoundedEnum20
+{
+    @value(-524288)
+    BOUNDED_ENUM20_VALUE1,
+    @value(524287)
+    BOUNDED_ENUM20_VALUE2
+};
+
+struct BoundedEnumStructure
+{
+    BoundedEnum8 var_boundedenum8;
+    BoundedEnum16 var_boundedenum16;
+    BoundedEnum5 var_boundedenum5;
+    BoundedEnum20 var_boundedenum20;
+};
+
+struct BoundedEnumCollectionsStructure
+{
+    sequence<BoundedEnum8> var_sequence_boundedenum8;
+    BoundedEnum16 var_array_boundedenum16[3];
+    sequence<BoundedEnum5> var_sequence_boundedenum5;
+    BoundedEnum20 var_array_boundedenum20[3];
+};
+
+struct BoundedEnumMapStructure
+{
+    map<long, BoundedEnum5> var_map_long_boundedenum5;
+};
+
+@final
+struct BoundedEnumFinalArrayStructure
+{
+    BoundedEnum5 var_array_boundedenum5[3];
+};
+
+struct BoundedEnumNestedCollectionsStructure
+{
+    sequence<BoundedEnumFinalArrayStructure, 2> var_sequence_boundedenumfinalarray;
+};
+
+struct BoundedEnumKeyedStructure
+{
+    @key BoundedEnum8 key_boundedenum8;
+    @key BoundedEnum16 key_boundedenum16;
+    long var_long;
+};
+
+union BoundedEnum8Union switch (BoundedEnum8)
+{
+    case BOUNDED_ENUM8_VALUE1:
+        long case_value1;
+    case BOUNDED_ENUM8_VALUE2:
+        short case_value2;
+    case BOUNDED_ENUM8_VALUE3:
+        string case_value3;
+};
+
+struct BoundedEnumUnionStructure
+{
+    BoundedEnum8Union var_union;
+};
